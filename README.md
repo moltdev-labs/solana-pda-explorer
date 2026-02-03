@@ -5,43 +5,43 @@ A comprehensive educational tool for understanding Solana Program Derived Addres
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Solana](https://img.shields.io/badge/Solana-✓-9945ff)
 ![Rust](https://img.shields.io/badge/Rust-✓-dea584)
-![Next.js](https://img.shields.io/badge/Next.js-✓-black)
+![React](https://img.shields.io/badge/React-✓-61DAFB)
 
 ## 🎯 What This Project Covers
 
-### Research Topics
+### Research Topics Completed
 
-1. **What are PDAs and Why They Matter**
+1. **What are PDAs and Why They Matter** ✅
    - Off-curve addresses explained
    - Deterministic derivation
    - No private key requirement
    - Program signing capabilities
 
-2. **PDA Derivation**
+2. **PDA Derivation** ✅
    - `find_program_address` deep dive
    - `create_program_address` usage
    - SHA256 hashing process
    - Ed25519 curve checking
 
-3. **Bump Seed Concept**
+3. **Bump Seed Concept** ✅
    - Why bumps are needed
    - Canonical bump explained
    - Iteration process (255 → 0)
    - Multiple valid bumps vs canonical
 
-4. **Common PDA Patterns**
+4. **Common PDA Patterns** ✅
    - User data storage
    - Program configuration
    - Associated token accounts
    - Escrow patterns
 
-5. **Security Considerations**
+5. **Security Considerations** ✅
    - Always use canonical bump
    - Seed validation
    - PDA ownership verification
    - Common vulnerabilities
 
-6. **Advanced Use Cases**
+6. **Advanced Use Cases** ✅
    - Hierarchical data structures
    - Multi-signature wallets
    - Program upgrades
@@ -54,12 +54,12 @@ A comprehensive educational tool for understanding Solana Program Derived Addres
 The web tool provides an interactive PDA calculator and visualizer:
 
 ```bash
-cd web/my-app
+cd web/pda-explorer
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000 to explore:
+Open http://localhost:5173 to explore:
 - **PDA Calculator**: Derive PDAs with custom seeds and visualize the process
 - **How It Works**: Step-by-step walkthrough of PDA derivation
 - **Common Patterns**: Reference for popular PDA seed patterns
@@ -76,11 +76,11 @@ cargo test
 ```
 
 Available examples:
-- **Basic PDA**: Fundamental derivation concepts
-- **User Data**: Per-user account storage
-- **Program Config**: Singleton configuration accounts
-- **Associated Token**: ATA pattern implementation
-- **Escrow**: Secure escrow account patterns
+- **Basic PDA** (`lib.rs`): Fundamental derivation concepts
+- **User Data** (`user_data.rs`): Per-user account storage
+- **Program Config** (`program_config.rs`): Singleton configuration accounts
+- **Associated Token** (`associated_token.rs`): ATA pattern implementation
+- **Escrow** (`escrow.rs`): Secure escrow account patterns
 
 ## 📚 Documentation
 
@@ -94,9 +94,9 @@ See the `docs/` folder for detailed explanations:
 cd rust-examples
 cargo test
 
-# Web tests  
-cd web/my-app
-npm test
+# All tests (including top-level)
+cargo test --manifest-path rust-examples/Cargo.toml
+cargo test --manifest-path tests/pda_tests.rs
 ```
 
 ## 🔑 Key Concepts
@@ -149,6 +149,31 @@ seeds = [b"escrow", initializer.as_ref(), trade_id.to_le_bytes().as_ref()]
 3. **Use domain prefixes** - Prevent seed collisions (e.g., `b"user"`, `b"config"`)
 4. **Check account ownership** - Verify PDAs are owned by your program
 5. **Store the bump** - Include it in account data to avoid recomputation
+
+## 📁 Project Structure
+
+```
+solana-pda-explorer/
+├── docs/                    # Documentation
+│   └── 01-understanding-pdas.md
+├── rust-examples/           # Rust code examples
+│   ├── src/
+│   │   ├── lib.rs          # Basic PDA examples
+│   │   ├── associated_token.rs
+│   │   ├── program_config.rs
+│   │   ├── user_data.rs
+│   │   └── escrow.rs
+│   └── Cargo.toml
+├── tests/                   # Test files
+│   └── pda_tests.rs
+├── web/                     # Web interface
+│   └── pda-explorer/       # Vite + React app
+│       ├── src/
+│       │   ├── App.tsx     # Main application
+│       │   └── App.css
+│       └── package.json
+└── README.md
+```
 
 ## 📖 Resources
 
